@@ -1,4 +1,5 @@
 import pcbnew
+import webbrowser
 import wx
 
 from .push_thread import *
@@ -39,6 +40,13 @@ class PushToStatusForm(wx.Frame):
         self.m_textStatus.Wrap(PushToStatusForm.WIDTH)
         self.m_sizer.Add(self.m_textStatus, 0, wx.ALL, 10)
 
+        # Shown while waiting for the user to confirm the sign-in code in the browser
+        self.link = None
+        self.m_buttonLink = wx.Button(self, wx.ID_ANY, "Open AISLER again")
+        self.m_buttonLink.Bind(wx.EVT_BUTTON, self.openLink)
+        self.m_buttonLink.Hide()
+        self.m_sizer.Add(self.m_buttonLink, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM | wx.ALIGN_CENTER_HORIZONTAL, 10)
+
         self.SetSizer(self.m_sizer)
         self.Layout()
         self.m_sizer.Fit(self)
@@ -54,10 +62,21 @@ class PushToStatusForm(wx.Frame):
             self.Destroy()
         if status.progress != -1:
             self.m_gaugeStatus.SetValue(status.progress)
+        link = getattr(status, 'link', None)
+        if link != self.link:
+            self.link = link
+            self.m_buttonLink.Show(link is not None)
+            self.m_sizer.Fit(self)
         if status.message != None:
             self.m_textStatus.SetLabel(status.message)
+            # wxWidgets 3.3 skips wrapping again with an unchanged width, even for a new label
+            self.m_textStatus.Wrap(-1)
             self.m_textStatus.Wrap(PushToStatusForm.WIDTH)
             self.m_sizer.Fit(self)
+
+    def openLink(self, event):
+        if self.link:
+            webbrowser.open(self.link)
 
 
 class PushForKiCadPlugin(pcbnew.ActionPlugin):

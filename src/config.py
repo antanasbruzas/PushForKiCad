@@ -4,6 +4,13 @@ import pcbnew
 baseUrl = 'https://aisler.net'
 commentLineIdx = 3
 pollingInterval = 0.5
+oauthClientName = 'AISLER Push for KiCad'
+# OAuth client ID designated by AISLER for this plugin
+oauthClientId = '0A_5x5d63h7Is0Q2AVPdJZhS8yspbEwSK8vXiCB1mOk'
+# Revisions are added through the MCP server of AISLER, which requires mcp:tools
+oauthScope = 'account:rw_access mcp:tools'
+tokenStoreFilename = 'aisler-push-for-kicad.json'
+mcpProtocolVersion = '2025-06-18'
 netlistFilename = 'netlist.ipc'
 componentsFilename = 'components.json'
 odbFilename = 'odb'
