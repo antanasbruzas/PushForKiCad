@@ -5,13 +5,10 @@ baseUrl = 'https://aisler.net'
 commentLineIdx = 3
 pollingInterval = 0.5
 oauthClientName = 'AISLER Push for KiCad'
-# Pre-registered OAuth client ID, leave empty to use dynamic client registration
-oauthClientId = ''
-# AISLER requires a scope and currently only advertises this one
-# (see https://aisler.net/.well-known/oauth-authorization-server)
-oauthScope = 'mcp:tools'
-# Seconds to wait for the user to sign in to AISLER in the browser
-oauthTimeout = 300
+# OAuth client ID designated by AISLER for this plugin
+oauthClientId = '0A_5x5d63h7Is0Q2AVPdJZhS8yspbEwSK8vXiCB1mOk'
+# Revisions are added through the MCP server of AISLER, which requires mcp:tools
+oauthScope = 'account:rw_access mcp:tools'
 tokenStoreFilename = 'aisler-push-for-kicad.json'
 mcpProtocolVersion = '2025-06-18'
 netlistFilename = 'netlist.ipc'
