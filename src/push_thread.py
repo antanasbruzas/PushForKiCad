@@ -280,8 +280,8 @@ class PushThread(Thread):
                 auth.invalidate()
         raise AuthError('Signing in to AISLER failed. Please push again.')
 
-    def report(self, progress, message=None):
-        wx.PostEvent(self.wxObject, ResultEvent(progress, message))
+    def report(self, progress, message=None, link=None):
+        wx.PostEvent(self.wxObject, ResultEvent(progress, message, link))
 
     def getMpnFromFootprint(self, f):
         keys = ['mpn', 'MPN', 'Mpn', 'AISLER_MPN']

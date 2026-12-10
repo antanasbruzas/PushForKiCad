@@ -48,11 +48,12 @@ class AislerAuth:
         if 'device_code' not in device:
             raise AuthError('Signing in to AISLER failed (%d). Please push again.' % rsp.status_code)
 
-        # The user confirms the code in the browser. Show it along with the address to enter it
-        # manually, as AISLER does not return to the confirmation after signing in to AISLER.
+        # The user confirms the code in the browser. AISLER does not return to the confirmation
+        # after signing in to AISLER, so offer to open it again and show the address as well.
         verification_uri = device.get('verification_uri') or baseUrl + '/oauth/device'
-        self.report(60, 'Please confirm the code %s in your browser to sign in to AISLER. If AISLER does not show the code after signing in, open %s and enter it there.' % (device.get('user_code', ''), verification_uri))
-        webbrowser.open(device.get('verification_uri_complete') or verification_uri)
+        confirmation_url = device.get('verification_uri_complete') or verification_uri
+        self.report(60, 'Please confirm the code %s in your browser to sign in to AISLER. If AISLER does not show the code after signing in, click "Open AISLER again" or open %s and enter it there.' % (device.get('user_code', ''), verification_uri), link=confirmation_url)
+        webbrowser.open(confirmation_url)
 
         interval = int(device.get('interval') or 5)
         deadline = time.time() + int(device.get('expires_in') or 300)
