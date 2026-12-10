@@ -63,16 +63,20 @@ class AislerMcp:
             raise McpError(details)
 
         message = None
-        if rsp.headers.get('Content-Type', '').startswith('text/event-stream'):
-            # The response may be streamed as server-sent events
-            for line in rsp.text.splitlines():
-                if line.startswith('data:'):
-                    event = json.loads(line[5:])
-                    if event.get('id') == msg_id:
-                        message = event
-                        break
-        else:
-            message = rsp.json()
+        try:
+            if rsp.headers.get('Content-Type', '').startswith('text/event-stream'):
+                # The response may be streamed as server-sent events
+                for line in rsp.text.splitlines():
+                    if line.startswith('data:'):
+                        event = json.loads(line[5:])
+                        if event.get('id') == msg_id:
+                            message = event
+                            break
+            else:
+                message = rsp.json()
+        except ValueError:
+            # Otherwise requests reports this as a connection problem
+            raise McpError('MCP %s: invalid response (HTTP %d)' % (method, rsp.status_code))
 
         if not isinstance(message, dict):
             raise McpError('MCP %s: no response' % method)
