@@ -12,9 +12,11 @@ def EVT_RESULT(win, func):
 class ResultEvent(wx.PyEvent):
     """Simple event to carry arbitrary result data."""
 
-    def __init__(self, progress, message):
+    def __init__(self, progress, message, link=None):
         """Init Result Event."""
         wx.PyEvent.__init__(self)
         self.SetEventType(EVT_RESULT_ID)
         self.progress = progress
         self.message = message
+        # Page the user may need to open again, e.g. to confirm the sign-in code
+        self.link = link

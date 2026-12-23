@@ -4,6 +4,10 @@ import pcbnew
 baseUrl = 'https://aisler.net'
 commentLineIdx = 3
 pollingInterval = 0.5
+# OAuth client ID designated by AISLER for this plugin
+oauthClientId = '0A_5x5d63h7Is0Q2AVPdJZhS8yspbEwSK8vXiCB1mOk'
+oauthScope = 'account:rw_access'
+tokenStoreFilename = 'aisler-push-for-kicad.json'
 netlistFilename = 'netlist.ipc'
 componentsFilename = 'components.json'
 odbFilename = 'odb'

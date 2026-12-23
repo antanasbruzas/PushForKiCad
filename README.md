@@ -49,6 +49,8 @@ On the initial push of a new layout, the plugin adds a comment to comment line 4
 ![Comment Line 4 added](docs/project_id.png)
 Each further push will add the current layout to the project as a new revision. If this is not desired, just remove the comment and a new project will be created.
 
+Adding a revision requires you to be signed in to the AISLER account that owns the project. On the first push of a revision, the plugin opens AISLER in your browser and shows a code in KiCad. Sign in to AISLER if asked and confirm the code. If AISLER does not show the code after signing in, click *Open AISLER again* in KiCad, or open [aisler.net/oauth/device](https://aisler.net/oauth/device) and enter the code shown in KiCad. Afterwards the plugin remembers the authorization, so further pushes work without signing in again. The authorization is stored in `aisler-push-for-kicad.json` in your KiCad settings directory; delete this file to sign out.
+
 ### How to automatically assign parts?
 In order to speed up the development to production process we support the automated matching of parts. Just add a property named either "Mpn", "MPN", "mpn" or "AISLER_MPN" to your schematic symbol properties and use the MPN of the part as value.  
 ![Attribute list for MPNs](docs/mpn_assign.png)
